@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+assets/_*.jpg
+assets/_*.png
+node_modules/
+.cursor/
