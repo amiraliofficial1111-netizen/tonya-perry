@@ -7,8 +7,9 @@
   <meta name="description" content="Meet author and speaker Tonya Perry." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="../styles.css?v=16" />
 </head>
 <body class="inner-page">
   <header class="site-header" id="top">
@@ -21,13 +22,8 @@
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-
-      <div class="nav-backdrop" hidden></div>
-      <nav class="main-nav" aria-label="Primary">
-        <div class="nav-panel-head">
-          <span class="nav-panel-title">Menu</span>
-          <button type="button" class="nav-close" aria-label="Close menu">&times;</button>
-        </div>
+      <div class="header-center">
+<nav class="main-nav" aria-label="Primary">
         <a href="../">Home</a>
         <a href="../about-the-book/">About the Book</a>
         <a href="../author/" aria-current="page">Author</a>
@@ -35,9 +31,7 @@
         <a href="../contact/">Contact</a>
         <a href="../#order" class="btn btn-primary nav-order-mobile">Order Now</a>
       </nav>
-
-
-
+        </div>
       <a href="../#order" class="btn btn-primary btn-sm header-cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M3 5h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -46,11 +40,12 @@
         </svg>
         Order Now
       </a>
-    </div>
+</div>
+
+    <div class="nav-backdrop" hidden></div>
   </header>
 
-
-  <main>
+<main>
     <section class="page-hero">
       <div class="container page-hero-inner">
         <p class="page-kicker">About the Author</p>
@@ -197,6 +192,6 @@
     </div>
   </div>
 
-  <script src="../script.js"></script>
+  <script src="../script.js?v=16" defer></script>
 </body>
 </html>

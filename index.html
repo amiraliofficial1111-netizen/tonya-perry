@@ -7,8 +7,11 @@
   <meta name="description" content="A powerful exploration of faith, commitment, and overcoming covetousness in marriage by author & speaker Tonya Perry." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/hero-bg.webp" type="image/webp" media="(min-width: 981px)" />
+  <link rel="preload" as="image" href="assets/hero-bg-mobile.webp" type="image/webp" media="(max-width: 980px)" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -21,13 +24,8 @@
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-
-      <div class="nav-backdrop" hidden></div>
-      <nav class="main-nav" aria-label="Primary">
-        <div class="nav-panel-head">
-          <span class="nav-panel-title">Menu</span>
-          <button type="button" class="nav-close" aria-label="Close menu">&times;</button>
-        </div>
+      <div class="header-center">
+<nav class="main-nav" aria-label="Primary">
         <a href="./" aria-current="page">Home</a>
         <a href="about-the-book/">About the Book</a>
         <a href="author/">Author</a>
@@ -35,8 +33,7 @@
         <a href="contact/">Contact</a>
         <a href="#order" class="btn btn-primary nav-order-mobile">Order Now</a>
       </nav>
-
-
+        </div>
       <a href="#order" class="btn btn-primary btn-sm header-cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M3 5h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,11 +42,12 @@
         </svg>
         Order Now
       </a>
-    </div>
+</div>
+
+    <div class="nav-backdrop" hidden></div>
   </header>
 
-
-  <main>
+<main>
     <!-- HERO -->
     <section class="hero" aria-label="Book introduction">
       <div class="hero-media" aria-hidden="true">
@@ -59,17 +57,13 @@
             srcset="assets/hero-bg-mobile.webp"
             type="image/webp"
           />
-          <source
-            media="(max-width: 980px)"
-            srcset="assets/hero-bg-mobile.jpg"
-          />
           <source srcset="assets/hero-bg.webp" type="image/webp" />
           <img
-            src="assets/hero-bg.jpg"
+            src="assets/hero-bg.webp"
             alt=""
             class="hero-photo"
-            width="2560"
-            height="1440"
+            width="1600"
+            height="900"
             decoding="async"
             fetchpriority="high"
           />
@@ -117,23 +111,18 @@
     <section class="about-book" id="about-book">
       <div class="container about-book-grid">
         <div class="book-visual reveal">
-          <div class="book-3d">
-            <div class="book-spine"></div>
-            <div class="book-pages"></div>
-            <div class="book-front">
-              <img src="assets/book-cover.jpg" alt="Book cover: Breaking the Covetousness Not the Covenant" />
-              <div class="book-front-overlay">
-                <p class="cover-title">
-                  <span>Breaking the</span>
-                  <strong>Covetousness</strong>
-                  <span>Not the</span>
-                  <strong>Covenant</strong>
-                </p>
-                <p class="cover-author">Tonya Perry</p>
-              </div>
-            </div>
-          </div>
-          <div class="book-flowers" aria-hidden="true"></div>
+          <picture>
+            <source srcset="assets/book-about-3d.webp?v=12" type="image/webp" />
+            <img
+              class="book-mockup"
+              src="assets/book-about-3d.webp?v=12"
+              alt="Breaking the Covetousness Not the Covenant by Tonya Perry"
+              width="907"
+              height="1162"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div class="about-book-copy reveal">
@@ -223,7 +212,10 @@
               </blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="assets/avatar-1.png" alt="" width="48" height="48" />
+                  <picture>
+                    <source srcset="assets/avatar-1.webp" type="image/webp" />
+                    <img src="assets/avatar-1.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <strong>M. Jackson</strong>
                     <span>Book Reviewer</span>
@@ -247,7 +239,10 @@
               </blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="assets/avatar-2.png" alt="" width="48" height="48" />
+                  <picture>
+                    <source srcset="assets/avatar-2.webp" type="image/webp" />
+                    <img src="assets/avatar-2.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <strong>D. Williams</strong>
                     <span>Literature Enthusiast</span>
@@ -271,7 +266,10 @@
               </blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="assets/avatar-3.png" alt="" width="48" height="48" />
+                  <picture>
+                    <source srcset="assets/avatar-3.webp" type="image/webp" />
+                    <img src="assets/avatar-3.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <strong>K. Carter</strong>
                     <span>Reader</span>
@@ -301,7 +299,10 @@
           <div class="themes-grid">
             <article class="theme-card reveal">
               <div class="theme-icon-stack" aria-hidden="true">
-                <img class="theme-icon-img" src="assets/theme-icon-heart.png" alt="" width="160" height="160" />
+                <picture>
+                  <source srcset="assets/theme-icon-heart.webp" type="image/webp" />
+                  <img class="theme-icon-img" src="assets/theme-icon-heart.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                </picture>
                 <span class="theme-pedestal"></span>
               </div>
               <div class="theme-card-inner">
@@ -312,7 +313,10 @@
 
             <article class="theme-card reveal">
               <div class="theme-icon-stack" aria-hidden="true">
-                <img class="theme-icon-img" src="assets/theme-icon-rings.png" alt="" width="160" height="160" />
+                <picture>
+                  <source srcset="assets/theme-icon-rings.webp" type="image/webp" />
+                  <img class="theme-icon-img" src="assets/theme-icon-rings.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                </picture>
                 <span class="theme-pedestal"></span>
               </div>
               <div class="theme-card-inner">
@@ -323,7 +327,10 @@
 
             <article class="theme-card reveal">
               <div class="theme-icon-stack" aria-hidden="true">
-                <img class="theme-icon-img" src="assets/theme-icon-droplet.png" alt="" width="160" height="160" />
+                <picture>
+                  <source srcset="assets/theme-icon-droplet.webp" type="image/webp" />
+                  <img class="theme-icon-img" src="assets/theme-icon-droplet.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                </picture>
                 <span class="theme-pedestal"></span>
               </div>
               <div class="theme-card-inner">
@@ -334,7 +341,10 @@
 
             <article class="theme-card reveal">
               <div class="theme-icon-stack" aria-hidden="true">
-                <img class="theme-icon-img" src="assets/theme-icon-growth.png" alt="" width="160" height="160" />
+                <picture>
+                  <source srcset="assets/theme-icon-growth.webp" type="image/webp" />
+                  <img class="theme-icon-img" src="assets/theme-icon-growth.webp" alt="" width="128" height="128" loading="lazy" decoding="async" />
+                </picture>
                 <span class="theme-pedestal"></span>
               </div>
               <div class="theme-card-inner">
@@ -351,22 +361,18 @@
     <section class="order" id="order">
       <div class="container order-grid">
         <div class="order-visual reveal">
-          <div class="order-books">
-            <div class="stack-book stack-back"></div>
-            <div class="stack-book stack-mid"></div>
-            <div class="stack-book stack-front">
-              <img src="assets/book-cover.jpg" alt="" />
-              <div class="stack-overlay">
-                <p>
-                  <span>Breaking the</span>
-                  <strong>Covetousness</strong>
-                  <span>Not the</span>
-                  <strong>Covenant</strong>
-                </p>
-              </div>
-            </div>
-            <div class="order-bloom" aria-hidden="true"></div>
-          </div>
+          <picture>
+            <source srcset="assets/book-order-3d.webp?v=12" type="image/webp" />
+            <img
+              class="order-mockup"
+              src="assets/book-order-3d.webp?v=12"
+              alt="Breaking the Covetousness Not the Covenant by Tonya Perry"
+              width="956"
+              height="1040"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div class="order-copy reveal">
@@ -497,6 +503,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 </html>

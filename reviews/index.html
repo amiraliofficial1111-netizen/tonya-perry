@@ -7,8 +7,9 @@
   <meta name="description" content="Reader reviews for Breaking the Covetousness Not the Covenant." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="../styles.css?v=16" />
 </head>
 <body class="inner-page">
   <header class="site-header" id="top">
@@ -21,13 +22,8 @@
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-
-      <div class="nav-backdrop" hidden></div>
-      <nav class="main-nav" aria-label="Primary">
-        <div class="nav-panel-head">
-          <span class="nav-panel-title">Menu</span>
-          <button type="button" class="nav-close" aria-label="Close menu">&times;</button>
-        </div>
+      <div class="header-center">
+<nav class="main-nav" aria-label="Primary">
         <a href="../">Home</a>
         <a href="../about-the-book/">About the Book</a>
         <a href="../author/">Author</a>
@@ -35,9 +31,7 @@
         <a href="../contact/">Contact</a>
         <a href="../#order" class="btn btn-primary nav-order-mobile">Order Now</a>
       </nav>
-
-
-
+        </div>
       <a href="../#order" class="btn btn-primary btn-sm header-cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M3 5h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -46,11 +40,12 @@
         </svg>
         Order Now
       </a>
-    </div>
+</div>
+
+    <div class="nav-backdrop" hidden></div>
   </header>
 
-
-  <main>
+<main>
     <section class="page-hero">
       <div class="container page-hero-inner">
         <p class="page-kicker">Reviews</p>
@@ -69,7 +64,7 @@
               <blockquote>A timely and Spirit-filled reminder that marriage is a covenant, not a competition. Tonya’s words speak straight to the heart.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-1.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-1.webp" type="image/webp" /><img src="../assets/avatar-1.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>M. Jackson</strong><span>Book Reviewer</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -86,7 +81,7 @@
               <blockquote>Honest, hopeful, and deeply rooted in faith. This book helped me see covetousness with new eyes, and choose commitment again.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-2.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-2.webp" type="image/webp" /><img src="../assets/avatar-2.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>D. Williams</strong><span>Literature Enthusiast</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -103,7 +98,7 @@
               <blockquote>Beautifully written and full of wisdom. Every couple who wants lasting love should read Breaking the Covetousness Not the Covenant.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-3.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-3.webp" type="image/webp" /><img src="../assets/avatar-3.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>K. Carter</strong><span>Reader</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -120,7 +115,7 @@
               <blockquote>This book brought peace into our home. It helped us talk about jealousy and comparison without shame, and with hope.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-1.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-1.webp" type="image/webp" /><img src="../assets/avatar-1.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>A. Brooks</strong><span>Reader</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -137,7 +132,7 @@
               <blockquote>Tonya writes like a trusted friend and a wise mentor. I finished the last page feeling closer to God and closer to my spouse.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-2.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-2.webp" type="image/webp" /><img src="../assets/avatar-2.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>R. Thompson</strong><span>Reader</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -154,7 +149,7 @@
               <blockquote>Powerful, practical, and full of grace. A must-read for anyone who wants to protect their marriage with faith.</blockquote>
               <figcaption class="review-meta">
                 <div class="review-person">
-                  <img src="../assets/avatar-3.png" alt="" width="48" height="48" />
+                  <picture><source srcset="../assets/avatar-3.webp" type="image/webp" /><img src="../assets/avatar-3.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /></picture>
                   <div><strong>S. Nguyen</strong><span>Reader</span></div>
                 </div>
                 <div class="review-stars" aria-label="5 out of 5 stars">
@@ -276,6 +271,6 @@
     </div>
   </div>
 
-  <script src="../script.js"></script>
+  <script src="../script.js?v=16" defer></script>
 </body>
 </html>

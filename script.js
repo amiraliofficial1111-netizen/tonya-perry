@@ -3,25 +3,128 @@
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".main-nav");
   const backdrop = document.querySelector(".nav-backdrop");
-  const closeBtn = document.querySelector(".nav-close");
   const modal = document.getElementById("excerpt-modal");
   const excerptLinks = document.querySelectorAll('a[href="#excerpt"], a[href="../#excerpt"]');
 
+  const isMobileNav = () => window.matchMedia("(max-width: 980px)").matches;
+
+  const clearNavPlacement = () => {
+    if (!nav) return;
+    ["position", "top", "right", "left", "opacity", "visibility", "pointer-events", "transform"].forEach(
+      (prop) => nav.style.removeProperty(prop)
+    );
+  };
+
+  const restoreNavInHeader = () => {
+    if (!nav || !header) return;
+    const center = header.querySelector(".header-center");
+    const inner = header.querySelector(".header-inner");
+    const cta = header.querySelector(".header-cta");
+    if (center) {
+      if (nav.parentElement !== center) center.appendChild(nav);
+    } else if (inner) {
+      if (cta) inner.insertBefore(nav, cta);
+      else if (nav.parentElement !== inner) inner.appendChild(nav);
+    } else if (nav.parentElement !== header) {
+      header.appendChild(nav);
+    }
+    if (backdrop && backdrop.parentElement !== header) {
+      header.appendChild(backdrop);
+    }
+  };
+
+  const placeNavPanel = () => {
+    if (!nav || !toggle) return;
+    if (!isMobileNav()) {
+      restoreNavInHeader();
+      clearNavPlacement();
+      return;
+    }
+    // Keep panel out of sticky header so it never clips on mobile
+    if (nav.parentElement !== document.body) document.body.appendChild(nav);
+    if (backdrop && backdrop.parentElement !== document.body) {
+      document.body.insertBefore(backdrop, nav);
+    }
+    const rect = toggle.getBoundingClientRect();
+    const gap = 10;
+    const gutter = 16;
+    const top = Math.max(8, Math.round(rect.bottom + gap));
+    const right = Math.round(Math.max(gutter, window.innerWidth - rect.right));
+    nav.style.setProperty("position", "fixed", "important");
+    nav.style.setProperty("top", `${top}px`, "important");
+    nav.style.setProperty("right", `${right}px`, "important");
+    nav.style.setProperty("left", "auto", "important");
+  };
+
+  let lockedScrollY = 0;
+
+  const lockPageScroll = () => {
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add("nav-open");
+    document.body.classList.add("nav-open");
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+  };
+
+  const unlockPageScroll = () => {
+    document.documentElement.classList.remove("nav-open");
+    document.body.classList.remove("nav-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.style.overflow = "";
+    window.scrollTo(0, lockedScrollY);
+  };
+
   const setNavOpen = (open) => {
     if (!nav || !toggle) return;
+    if (open) placeNavPanel();
     nav.classList.toggle("is-open", open);
     backdrop?.classList.toggle("is-open", open);
     if (backdrop) backdrop.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    document.body.classList.toggle("nav-open", open);
+
+    if (isMobileNav()) {
+      if (open) {
+        lockPageScroll();
+        placeNavPanel();
+        nav.style.setProperty("opacity", "1", "important");
+        nav.style.setProperty("visibility", "visible", "important");
+        nav.style.setProperty("pointer-events", "auto", "important");
+        nav.style.setProperty("transform", "none", "important");
+        nav.getAnimations?.().forEach((a) => a.finish());
+      } else {
+        unlockPageScroll();
+        nav.style.removeProperty("opacity");
+        nav.style.removeProperty("visibility");
+        nav.style.removeProperty("pointer-events");
+        nav.style.removeProperty("transform");
+        restoreNavInHeader();
+      }
+    } else {
+      unlockPageScroll();
+      restoreNavInHeader();
+      clearNavPlacement();
+    }
   };
+
+  // Desktop starts clean; never leave mobile inline styles on wide screens
+  if (!isMobileNav()) {
+    restoreNavInHeader();
+    clearNavPlacement();
+  }
 
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
       setNavOpen(!nav.classList.contains("is-open"));
     });
 
-    closeBtn?.addEventListener("click", () => setNavOpen(false));
     backdrop?.addEventListener("click", () => setNavOpen(false));
 
     nav.querySelectorAll("a").forEach((link) => {
@@ -33,6 +136,32 @@
         setNavOpen(false);
       }
     });
+
+    window.addEventListener("resize", () => {
+      if (!isMobileNav()) {
+        setNavOpen(false);
+        clearNavPlacement();
+        return;
+      }
+      if (nav.classList.contains("is-open")) placeNavPanel();
+    });
+    let lastTop = "";
+    let lastRight = "";
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!nav.classList.contains("is-open") || !isMobileNav()) return;
+        const rect = toggle.getBoundingClientRect();
+        const top = `${Math.max(8, Math.round(rect.bottom + 10))}px`;
+        const right = `${Math.round(Math.max(16, window.innerWidth - rect.right))}px`;
+        if (top === lastTop && right === lastRight) return;
+        lastTop = top;
+        lastRight = right;
+        nav.style.setProperty("top", top, "important");
+        nav.style.setProperty("right", right, "important");
+      },
+      { passive: true }
+    );
   }
 
   // Sticky header shadow on scroll
